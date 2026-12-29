@@ -52,7 +52,7 @@ rows=[];for(let w of W){let refs=w.r,cs=refs.map(r=>r[0]),cross=new Set(cs.map(p
 if(!cs.length||ch&&!cs.includes(ch)||m==1&&cs.length<2||m==2&&!cross||q&&!refs.some(r=>r[3].toLowerCase().includes(q))&&!w.id.toLowerCase().includes(q))continue;
 rows.push({...w,refs,cs,cross})}
 rows.sort((a,b)=>b.cs.length-a.cs.length||a.a.localeCompare(b.a));let n=rows.reduce((s,w)=>s+w.cs.length,0);
-$('numbers').innerHTML=num(rows.length)+' <small>works</small> &nbsp; '+num(n)+' <small>links</small> &nbsp; '+rows.filter(w=>w.cs.length>1).length+' <small>shared</small>';
+$('numbers').innerHTML=num(rows.length)+' <small>Unique publications</small> · '+num(n)+' <small>Chapter–publication connections</small> · '+rows.filter(w=>w.cs.length>1).length+' <small>Publications shared across chapters</small>';
 layout();show();fit()}
 function layout(){
 nodes=[];links=[];let hubs={},angles=[],leaves=C.map(()=>[]),shared=[],tau=Math.PI*2;
